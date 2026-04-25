@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Shipment {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  trackingNumber String
+  status        String
+  origin        String
+  destination   String
+  latencyMs     Int
+  documentScans Int
+  timestamp     DateTime
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model PerformanceMetric {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  label          String
+  latencyMs      Int
+  documentScans  Int
+  improvementPct Float?
+  source         String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

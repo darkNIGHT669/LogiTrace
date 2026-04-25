@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.shipmentRouter = void 0;
+const express_1 = require("express");
+const shipment_controller_1 = require("../controllers/shipment.controller");
+const validate_middleware_1 = require("../middlewares/validate.middleware");
+const shipment_validator_1 = require("../validators/shipment.validator");
+const shipmentRouter = (0, express_1.Router)();
+exports.shipmentRouter = shipmentRouter;
+shipmentRouter.post("/", (0, validate_middleware_1.validate)(shipment_validator_1.createShipmentSchema), shipment_controller_1.createShipment);
